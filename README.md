@@ -1,2 +1,124 @@
-# project-unpack-template
-Template for unpacking project archives and cleaning descriptions.
+# Museum Collection Platform
+
+Author: Ammar — AI Engineer
+
+A runnable, dependency-free Python platform for museum
+collection workflows: cataloguing artifacts and artists, organising
+galleries and exhibitions, tracking loans, conservation work and
+provenance, selling exhibition tickets, managing memberships and
+donations, and producing reports and analytics.
+
+Built with the Python standard library only. No installation of third
+party packages is required.
+
+## Highlights
+
+- **Catalogue** — artifacts, artists, galleries, accession numbers,
+  categories, media, tags, condition and status tracking, full-text-ish
+  search, filtering and sorting.
+- **Exhibitions** — date and gallery conflict detection, artifact
+  assignment, capacity-aware ticketing.
+- **Loans** — outgoing loans with overlap protection, insurance values,
+  return workflow and overdue detection.
+- **Conservation** — treatment scheduling, cost tracking, completion
+  updating artifact condition.
+- **Provenance** — chronological ownership / location history per
+  artifact with chain validation.
+- **Memberships & donations** — tiers, discounts, renewal, expiry,
+  donation totals by purpose.
+- **Reporting & analytics** — collection value by category and gallery,
+  condition breakdown, decade histogram, CSV export, revenue reports.
+- **Persistence** — whole-platform JSON save / load with round-trip
+  fidelity.
+- **Interfaces** — a programmatic API facade with an action-dispatch
+  layer (API-like, transport agnostic) and a full command line
+  interface.
+
+## Quick start
+
+```bash
+cd project63-museum-collection-platform
+PYTHONPATH=src python3 -m museum_collection demo
+PYTHONPATH=src python3 -m museum_collection stats
+PYTHONPATH=src python3 -m museum_collection search --query river
+PYTHONPATH=src python3 -m museum_collection list-artifacts --category Painting
+PYTHONPATH=src python3 -m museum_collection exhibitions
+PYTHONPATH=src python3 -m museum_collection report
+PYTHONPATH=src python3 -m museum_collection export --format csv
+```
+
+## Using the API
+
+```python
+from museum_collection import MuseumPlatform
+
+platform = MuseumPlatform.with_seed_data()
+print(platform.stats())
+results = platform.search_artifacts(query="bronze")
+booking = platform.book_tickets(
+    exhibition_id="exh-001", visitor_name="Ada Lovelace",
+    visit_date="2026-06-01", quantity=2,
+)
+platform.save("museum.json")
+restored = MuseumPlatform.load("museum.json")
+```
+
+The dispatch layer mirrors a REST-style API without any web framework:
+
+```python
+response = platform.dispatch("GET", "/artifacts", {"category": "Sculpture"})
+response = platform.dispatch("POST", "/tickets", {
+    "exhibition_id": "exh-001", "visitor_name": "Grace Hopper",
+    "visit_date": "2026-06-02", "quantity": 3,
+})
+# response == {"status": 201, "data": {...}}
+```
+
+## Running tests
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+## Project layout
+
+```
+src/museum_collection/
+  __init__.py        public exports
+  __main__.py        python -m entry point
+  errors.py          exception hierarchy
+  constants.py       categories, statuses, tiers, limits
+  utils.py           dates, money, slugs, overlap helpers
+  validation.py      field and cross-field validation
+  models.py          dataclass domain models
+  repository.py      in-memory collections
+  storage.py         JSON persistence
+  catalog.py         artifact / artist / gallery service
+  exhibitions.py     exhibition scheduling service
+  loans.py           loan service
+  conservation.py    conservation service
+  provenance.py      provenance service
+  ticketing.py       tickets, memberships, donations
+  reporting.py       summaries and CSV export
+  analytics.py       collection analytics
+  seed.py            deterministic sample data
+  api.py             MuseumPlatform facade + dispatch
+  cli.py             argparse command line interface
+docs/                architecture, API, CLI and data-model guides
+examples/            runnable example script
+tests/               unittest suite (50+ tests)
+```
+
+## Design notes
+
+- Money is always integer cents; dates are ISO `YYYY-MM-DD` strings at
+  the boundary and `datetime.date` objects inside services.
+- Every mutation goes through validation; services raise typed errors
+  (`ValidationError`, `NotFoundError`, `ConflictError`) instead of
+  returning sentinel values.
+- Persistence is a single JSON document with a schema version, so a
+  collection can be version-controlled or moved between machines.
+
+## License
+
+MIT — see `LICENSE`.

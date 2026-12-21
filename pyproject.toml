@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "museum-collection-platform"
+version = "0.1.0"
+description = "Museum collection, exhibition, loan, conservation and ticketing platform (stdlib only)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ammar" }]
+dependencies = []
+
+[project.scripts]
+museum-collection = "museum_collection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
