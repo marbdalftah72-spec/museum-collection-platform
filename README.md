@@ -37,7 +37,7 @@ party packages is required.
 ## Quick start
 
 ```bash
-cd project63-museum-collection-platform
+cd museum-collection-platform
 PYTHONPATH=src python3 -m museum_collection demo
 PYTHONPATH=src python3 -m museum_collection stats
 PYTHONPATH=src python3 -m museum_collection search --query river
@@ -131,7 +131,7 @@ MIT — see `LICENSE`.
 
 ![Museum Collection Platform repository card](https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=museum-collection-platform&theme=tokyonight&hide_border=true)
 
-[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)
+[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfattah-ai/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)
 
 ---
 
