@@ -132,3 +132,26 @@ MIT — see `LICENSE`.
 ![Museum Collection Platform repository card](https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=museum-collection-platform&theme=tokyonight&hide_border=true)
 
 [🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)
+
+---
+
+## Logo, architecture and operations
+
+<p align="center">
+  <img src="assets/logo.svg" alt="Museum Collection Platform logo" width="180">
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-stdlib%20only-3776AB?logo=python&logoColor=white">
+  <img alt="CLI" src="https://img.shields.io/badge/Interface-CLI%20%2B%20API-203a43?logo=gnubash&logoColor=white">
+  <img alt="Storage" src="https://img.shields.io/badge/Storage-JSON-c9a227?logo=json&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-unittest-2c5364?logo=python&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-0f2027">
+</p>
+
+![Museum Collection Platform architecture](assets/architecture.svg)
+
+- Visual assets are documented in [`docs/VISUAL_ASSETS.md`](docs/VISUAL_ASSETS.md).
+- Day-to-day workflows are mapped to modules in [`docs/OPERATIONS_GUIDE.md`](docs/OPERATIONS_GUIDE.md).
+- A runnable public-API walkthrough lives in [`examples/collection_walkthrough.py`](examples/collection_walkthrough.py), covered by `tests/test_collection_walkthrough.py`.
+- Contribution and security notes: [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).

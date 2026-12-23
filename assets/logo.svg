@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="Museum Collection Platform logo">
+  <rect width="640" height="640" rx="96" fill="#0f2027"/>
+  <rect x="28" y="28" width="584" height="584" rx="76" fill="none" stroke="#c9a227" stroke-width="6"/>
+  <polygon points="320,92 112,218 528,218" fill="#c9a227"/>
+  <circle cx="320" cy="176" r="20" fill="#0f2027"/>
+  <rect x="104" y="238" width="432" height="22" rx="8" fill="#e8dcc0"/>
+  <g fill="#e8dcc0">
+    <rect x="140" y="286" width="42" height="176" rx="10"/>
+    <rect x="240" y="286" width="42" height="176" rx="10"/>
+    <rect x="358" y="286" width="42" height="176" rx="10"/>
+    <rect x="458" y="286" width="42" height="176" rx="10"/>
+  </g>
+  <rect x="104" y="486" width="432" height="22" rx="8" fill="#c9a227"/>
+  <rect x="84" y="526" width="472" height="26" rx="10" fill="#e8dcc0"/>
+</svg>
